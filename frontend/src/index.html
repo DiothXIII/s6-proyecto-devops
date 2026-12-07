@@ -1,0 +1,49 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Catálogo Documental</title>
+</head>
+<body>
+    <h1>Catálogo Documental</h1>
+
+    <p>Documentos disponibles en el sistema:</p>
+
+    <ul id="documentos">
+        <li>Cargando documentos...</li>
+    </ul>
+
+    <script>
+        async function cargarDocumentos() {
+            const lista = document.getElementById("documentos");
+
+            try {
+                const respuesta = await fetch("/api/documentos");
+
+                if (!respuesta.ok) {
+                    throw new Error("Error al consultar la API");
+                }
+
+                const documentos = await respuesta.json();
+
+                lista.innerHTML = "";
+
+                documentos.forEach(documento => {
+                    const elemento = document.createElement("li");
+                    elemento.textContent =
+                        `${documento.nombre} - ${documento.categoria}`;
+
+                    lista.appendChild(elemento);
+                });
+            } catch (error) {
+                lista.innerHTML = "<li>No se pudieron cargar los documentos.</li>";
+                console.error(error);
+            }
+        }
+
+        cargarDocumentos();
+    </script>
+</body>
+</html>
